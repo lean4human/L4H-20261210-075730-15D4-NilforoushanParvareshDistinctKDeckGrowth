@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-075730-15D4-NilforoushanParvareshDistinctKDeckGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a finite totally ordered alphabet with $q=|A|\\ge 2$, and fix an integer $k\\ge 1$. For $X\\in A^n$ and $u=u_1\\cdots u_k\\in A^k$, let $X_u$ be the number of index tuples $1\\le i_1<\\cdots<i_k\\le n$ with $X_{i_s}=u_s$ for each $s=1,\\ldots,k$. The $k$-deck of $X$ is the vector $(X_u)_{u\\in A^k}$. Let $D_{q,k}(n)$ be the number of distinct such vectors attained as $X$ ranges over $A^n$.\n\nFor $j\\ge 1$, let $L_q(j)$ be the number of Lyndon words of length $j$ over $A$. A Lyndon word is nonempty and lexicographically strictly smaller than each of its nontrivial cyclic rotations. Set\n$$\nE_q(k)=\\sum_{j=1}^{k} j\\,L_q(j)-1.\n$$\nProve or disprove that for every fixed $q\\ge 2$ and $k\\ge 1$,\n$$\nD_{q,k}(n)=\\Theta\\!\\left(n^{E_q(k)}\\right)\n\\qquad\\text{as }n\\to\\infty.\n$$",
+          "title": "Nilforoushan–Parvaresh Conjecture 8.1 on the growth of distinct k-decks",
+          "value": "The exponent gives the polynomial growth rate of the largest collection of length-$n$ words distinguishable from their exact $k$-decks."
+        },
+        "zh": {
+          "statement": "设 $A$ 是一个有限全序字母表，大小为 $q=|A|\\ge 2$，并固定整数 $k\\ge 1$。对 $X\\in A^n$ 和 $u=u_1\\cdots u_k\\in A^k$，记 $X_u$ 为满足 $1\\le i_1<\\cdots<i_k\\le n$ 且对每个 $s=1,\\ldots,k$ 都有 $X_{i_s}=u_s$ 的下标组数。向量 $(X_u)_{u\\in A^k}$ 称为 $X$ 的 $k$-deck。记 $D_{q,k}(n)$ 为 $X$ 遍历 $A^n$ 时所得不同向量的个数。\n\n对 $j\\ge 1$，记 $L_q(j)$ 为 $A$ 上长度为 $j$ 的 Lyndon 词数。Lyndon 词是按字典序严格小于其每个非平凡循环移位的非空词。令\n$$\nE_q(k)=\\sum_{j=1}^{k} j\\,L_q(j)-1.\n$$\n证明或否证：对每组固定的 $q\\ge 2$ 和 $k\\ge 1$，\n$$\nD_{q,k}(n)=\\Theta\\!\\left(n^{E_q(k)}\\right)\n\\qquad(n\\to\\infty).\n$$",
+          "title": "Nilforoushan–Parvaresh 猜想 8.1：不同 k-deck 数量的渐近增长",
+          "value": "该指数给出可由精确 $k$-deck 两两区分的长度为 $n$ 的词集的最大规模随 $n$ 增长的多项式阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arman Nilforoushan",
+          "Farzad Parvaresh"
+        ],
+        "locator": "arXiv:2609.23106v1, §8, Conjecture 8.1, printed p. 20 (PDF p. 20).",
+        "path": "README.md",
+        "prior_credit": "Nilforoushan and Parvaresh prove the general upper bound in Theorem 5.1, give the exact count for k = 1 in §8, recover the matching bound for k = 2 due to Lejeune, Rigo, and Rosenfeld in Theorem 6.2, and prove the matching bound for q = 2 and k = 3 in Theorem 7.12. The cited TrureTuring declaration proves the full conjecture.",
+        "revision": "23b76f35924034aeeeed525406693301f17bcd4d",
+        "sha256": "ab816afb9798d86801d5513d008d5fb5e5bff232c267cee5c2d9231908d2733b"
+      },
+      "state": "preparing",
+      "target_digest": "1483ed0638d5c3e33a8205070f6887bd18e097f922a7107e09a389fd32ca4400"
+    }
+  }
 }
