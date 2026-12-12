@@ -24,6 +24,30 @@
           "value": "固定字母表和 deck 长度后，随着源词长度增加，该指数给出同一长度下精确 deck 两两不同的最大词集规模的多项式增长阶。"
         }
       },
+      "review": {
+        "boundary_cases": "When the fixed positive deck length exceeds the source length, there is one attained deck whose coordinates all vanish. Each letter is a length-one Lyndon word. The degree-zero term contributes zero and the comparison is eventual.",
+        "correspondence": {
+          "conclusion": "The number of distinct exact decks attained at source length has two-sided asymptotic order given by the power whose exponent is the sum of Lyndon word lengths through the deck length, decreased by one.",
+          "correspondence": "A finite image over fixed-length source words removes duplicate exact decks. The degree-zero summand has weight zero and the length-one terms ensure the subtraction is exact. The real-valued comparison along natural source lengths supplies both eventual bounds.",
+          "definitions": "Definition One point One counts increasing position selections and defines decks at the exact deck length. Definition Four point One counts nonempty Lyndon words using strict lexicographic comparison with every nonidentity rotation. Theorem Five point One specifies the weighted exponent.",
+          "hypotheses": "The alphabet is finite and totally ordered and has at least two letters. The deck length is a positive integer. The source length runs over the natural numbers while the alphabet and deck length remain fixed.",
+          "reviewer": "site-review-Iz708jyTaHdZ90HfYbiHMOaZsQ8mzByJLFmlsiFQV5w",
+          "scope": "The target covers every alphabet size and every deck length in the original conjecture. The source’s level-by-level upper-bound argument may count shorter subsequences along with the last level. The conjecture uses the precise deck of Definition One point One, which is the object counted by the Lean target.",
+          "source_statement": "Section Eight, page twenty of the first arXiv version, gives Nilforoushan and Parvaresh’s Conjecture Eight point One for every fixed alphabet size of at least two and every fixed positive deck length."
+        },
+        "dependencies": "The frozen Lean target uses Mathlib for lists, finite types and images, lexicographic order and real asymptotics. It explicitly defines the scattered count, exact deck image and Lyndon exponent. The external theorem is used in the separate solution file.",
+        "domains": "Letters form a finite linearly ordered type. Source, pattern and Lyndon word lengths and all multiplicities are natural numbers. The two compared functions take real values.",
+        "evidence": {
+          "audit_sha256": "08e2544e549a498c955a766ca93dc7495d0dfac5336e6673f12f73732957b2ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "298705399e71eb31fb0d8d103281ff4bc85a861d89295354fe04b7bb0110ed10"
+        },
+        "nonvacuity": "The alphabet with two ordered letters and deck length one satisfies the hypotheses. Every allowed alphabet supplies words of all natural source lengths, making the attainable deck image nonempty. The exponent before subtraction is at least the alphabet size.",
+        "preparer": "site-publication-0c0eadb41f72bc656d76bef2fa95ed090ad8803d",
+        "reviewer": "site-review-Iz708jyTaHdZ90HfYbiHMOaZsQ8mzByJLFmlsiFQV5w",
+        "source_sha256": "e9cc607e7123c750d7c6af4471eb42ce67ef2b84c2b84fc02e317891dad8eff0",
+        "target_digest": "1483ed0638d5c3e33a8205070f6887bd18e097f922a7107e09a389fd32ca4400"
+      },
       "source": {
         "authors": [
           "Arman Nilforoushan",
@@ -35,7 +59,7 @@
         "revision": "0c0eadb41f72bc656d76bef2fa95ed090ad8803d",
         "sha256": "e9cc607e7123c750d7c6af4471eb42ce67ef2b84c2b84fc02e317891dad8eff0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1483ed0638d5c3e33a8205070f6887bd18e097f922a7107e09a389fd32ca4400"
     }
   }
