@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A binary alphabet and deck length one are included. The conjecture starts with these lower bounds on the parameters.",
+      "clause": "alphabet-and-length",
+      "conclusion": "The same two-sided conclusion is required for every permitted alphabet and length, as the source length alone grows.",
+      "definitions": "A finite type with a linear order represents the totally ordered alphabet of Section Two, and its finite cardinality is the alphabet size.",
+      "dependencies": "The cardinality comes from the finite alphabet instance and the linear order supplies the letter order for the Lyndon definition.",
+      "hypotheses": "The two arrow hypotheses give exactly cardinality at least two and deck length at least one, matching the conjecture.",
+      "nonvacuity": "There are inhabited instances with two or more ordered letters and a positive natural deck length, including the binary alphabet at length one.",
+      "quantifiers": "The Lean proposition universally quantifies over the finite ordered alphabet first and the positive natural deck length second.",
+      "scope_and_credit": "Section Two fixes the ordered alphabet and Conjecture Eight point One supplies the two numerical bounds due to Nilforoushan and Parvaresh.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one empty position selection for an empty pattern. An empty source has zero selections for a nonempty pattern.",
+      "clause": "scattered-count",
+      "conclusion": "The resulting natural number counts multiplicities of position tuples, so two tuples spelling the same pattern contribute two occurrences.",
+      "definitions": "The recurrence partitions increasing tuples into those that skip the first source position and those that take it when the first letters agree.",
+      "dependencies": "The count uses list recursion and decidable letter equality. The recursive step takes the first position at most once.",
+      "hypotheses": "The exact source and pattern lengths are imposed in the surrounding definitions. The recursion uses only decidable equality of letters.",
+      "nonvacuity": "Repeated letters still generate distinct allowed selections. For instance a one-letter pattern matching two positions is counted twice.",
+      "quantifiers": "Definition One point One counts all increasing choices of positions for each source word and each specified pattern word.",
+      "scope_and_credit": "This is the scattered subsequence multiplicity of Definition One point One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Below the deck length, all coordinates vanish. Since the alphabet is inhabited there is then one attained deck at every such source length.",
+      "clause": "exact-deck-image",
+      "conclusion": "Cardinality of the constructed image implements the number of distinct vectors actually realized by words of the specified source length.",
+      "definitions": "The deck is a function from length-exact patterns to natural counts. The finite image identifies equal vectors and its cardinality is the distinct deck count.",
+      "dependencies": "The construction uses the scattered count and a finite instance for lists of the fixed source length. Finite image removes repeated vectors.",
+      "hypotheses": "The source and pattern length constraints are subtype predicates and the alphabet is finite, as in the paper’s definition.",
+      "nonvacuity": "Every allowed alphabet has a letter, giving a constant word at each source length and a realized deck of that length.",
+      "quantifiers": "At each natural source length, the finite image ranges over every source word of that exact length and each deck ranges over every pattern of exact deck length.",
+      "scope_and_credit": "Definition One point One on page two defines the exact deck. Section Five studies shorter statistics in its upper-bound argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each singleton is Lyndon. When a nonidentity shift fixes a periodic word, that word fails the strict comparison.",
+      "clause": "lyndon-counts",
+      "conclusion": "Taking the cardinality of the subtype counts actual Lyndon words of the specified length, as in Definition Four point One.",
+      "definitions": "Moving the nonempty prefix after the nonempty suffix realizes each nonidentity cyclic shift. Strict list comparison gives the lexicographic order.",
+      "dependencies": "The subtype is finite by its injection into vectors of the same length. The list order uses the chosen alphabet order.",
+      "hypotheses": "The alphabet has a linear order and is finite. Membership imposes the exact word length and the nonempty Lyndon condition.",
+      "nonvacuity": "At length one every letter contributes exactly one Lyndon word, so the allowed alphabet gives at least two such words.",
+      "quantifiers": "At each length, a word is tested against every split into two nonempty parts and the finite subtype ranges over all words at the chosen length.",
+      "scope_and_credit": "Definition Four point One and Example Four point Two on page seven specify the nonempty, strict-rotation definition and exclude periodic words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At deck length one the exponent is the alphabet size minus one. At binary deck length three the exponent is nine.",
+      "clause": "weighted-exponent",
+      "conclusion": "The natural-number exponent equals the weighted exponent decreased by one in Theorem Five point One and Conjecture Eight point One.",
+      "definitions": "The finite range ends at the deck length inclusively. Its degree-zero summand has weight zero, and the target subtracts one from the sum.",
+      "dependencies": "The exponent uses the actual finite Lyndon cardinalities. Section Five point Two traces the single subtraction to the sum of the singleton counts.",
+      "hypotheses": "The deck length is positive and the alphabet has at least two letters, so the length-one contribution is present and is at least two.",
+      "nonvacuity": "The degree-one contribution keeps the weighted count positive and ensures the natural-number subtraction agrees with ordinary subtraction.",
+      "quantifiers": "For each fixed deck length the weight of each Lyndon count is its length, and the finite sum includes every length up to the deck length.",
+      "scope_and_credit": "The weighted expression and fixed-length correction come from pages eleven and twelve of the source paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is eventual along the natural numbers. Finite initial lengths, including source lengths below the deck length, are allowed in the functions.",
+      "clause": "two-sided-growth",
+      "conclusion": "The Lean IsTheta relation gives a big-O bound in each direction, equivalent here to eventual upper and lower bounds up to positive constants.",
+      "definitions": "The functions are the real cast of the exact-deck image cardinality and the real source length raised to the natural weighted exponent.",
+      "dependencies": "The statement uses the explicit exact-deck and Lyndon definitions and the Mathlib asymptotic relation. The separate pinned citation has the same endpoint.",
+      "hypotheses": "The finite-order, alphabet-size and positive-length assumptions are the hypotheses of the full conjecture. The constants may depend on the fixed parameters.",
+      "nonvacuity": "Repeated letters give at least one attained deck for every source length, and the comparison power is positive on positive source lengths.",
+      "quantifiers": "For each permitted ordered alphabet and positive deck length, the filter comparison ranges over unbounded natural source lengths.",
+      "scope_and_credit": "The positive proposition is the full Conjecture Eight point One on page twenty. The authors’ paper establishes particular cases and the general upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes zero and lengths smaller than the deck length. The eventual bounds allow the threshold to pass these initial lengths.",
+      "clause": "asymptotic-assumptions",
+      "conclusion": "The two constants furnished by the comparison may depend on the already fixed alphabet and deck length. Ordered relabeling preserves the counts.",
+      "definitions": "Natural source length models a nonnegative integer. The atTop filter makes the asymptotic comparison eventually uniform in that variable.",
+      "dependencies": "The assumption on the cardinality supplies an inhabited alphabet. The Mathlib filter and IsTheta relation express the limit and bound dependency.",
+      "hypotheses": "The ordered alphabet is finite and has at least two letters, and the natural deck length is positive, matching the bilingual assumptions.",
+      "nonvacuity": "The natural source lengths are unbounded and there are words of every such length over any permitted alphabet.",
+      "quantifiers": "The alphabet and the deck length are set by outer quantifiers. The inner function variable ranges through natural source lengths at infinity.",
+      "scope_and_credit": "The assumptions restate Section Two and Conjecture Eight point One of the authors’ paper, including the order of fixing parameters and taking the limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "298705399e71eb31fb0d8d103281ff4bc85a861d89295354fe04b7bb0110ed10",
+  "repository": "lean4human/L4H-20261210-075730-15D4-NilforoushanParvareshDistinctKDeckGrowth",
+  "reviewer_operation": "site-review-Iz708jyTaHdZ90HfYbiHMOaZsQ8mzByJLFmlsiFQV5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and Target cover Definition One point One on exact decks and realized distinct vectors, Section Two on the ordered alphabet, Definition Four point One on Lyndon words, the weighted exponent of Theorem Five point One and the full two-sided Conjecture Eight point One. The natural source lengths vary with the alphabet and deck length held fixed. Section Seven’s separately worded binary length-three case is answered by Theorem Seven point Twelve and is included in the full target. The fixed Trureturing declaration has the same quantifiers and conclusion.",
+  "source_digest": "e9cc607e7123c750d7c6af4471eb42ce67ef2b84c2b84fc02e317891dad8eff0",
+  "target_id": "proposition"
+}
